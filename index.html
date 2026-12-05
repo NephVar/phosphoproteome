@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Phosphoproteome | NephVar Precision Medicine Initiative</title>
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+
+<meta name="description" content="NephVar Phosphoproteome — integrated human and mouse proteomics and clinical variation">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Syne', system-ui, sans-serif;
+    --mono: 'DM Mono', ui-monospace, monospace;
+
+    --accent: #1f6fa8;
+    --ink: #16202b;
+    --soft: #5d6b78;
+    --faint: #8a96a3;
+    --line: #e6e9ee;
+    --bg: #fbfaf7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+    max-width: 1020px;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: 60px 22px 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Branding */
+
+.kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+}
+
+.brand {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 64px;
+    line-height: .95;
+    letter-spacing: -.01em;
+    margin: 0;
+}
+
+.brand .v {
+    font-style: italic;
+    color: var(--accent);
+}
+
+.tag {
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--soft);
+    max-width: 640px;
+    margin: 16px 0 0;
+    font-weight: 400;
+}
+
+.tag em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink);
+}
+
+.meta {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 400;
+    color: var(--faint);
+    margin: 13px 0 10px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+.rule {
+    width: 100%;
+    flex-shrink: 0;
+    height: 1px;
+    background: var(--line);
+    margin: 34px 0 28px;
+    border: 0;
+}
+
+.shead {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin: 0 0 18px;
+}
+
+/* Research resource cards */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    text-decoration: none;
+    color: inherit;
+    background: #fff;
+
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 26px 24px 22px;
+    overflow: hidden;
+
+    transition:
+        transform .16s ease,
+        box-shadow .16s ease,
+        border-color .16s ease;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--accent);
+}
+
+.card.live:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 38px rgba(20, 30, 45, .13);
+    border-color: #cdd9e4;
+}
+
+.card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.cnum {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: .12em;
+    color: var(--faint);
+    margin-bottom: 12px;
+}
+
+.abbr {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 34px;
+    line-height: 1;
+    letter-spacing: 0;
+    margin-bottom: 5px;
+}
+
+.full {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--soft);
+    line-height: 1.45;
+}
+
+.description {
+    font-size: 13px;
+    color: var(--soft);
+    line-height: 1.6;
+    margin: 12px 0 16px;
+}
+
+/* Resource tags */
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 18px;
+}
+
+.chip {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 400;
+    background: #f3f4f1;
+    color: var(--soft);
+    border: 1px solid #e8e9e3;
+    padding: 2px 7px;
+    border-radius: 3px;
+}
+
+.cta {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: .04em;
+    color: var(--accent);
+    margin-top: auto;
+}
+
+/* Footer */
+
+.foot {
+    font-family: var(--mono);
+    margin-top: auto;
+    padding-top: 40px;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: .04em;
+    color: var(--faint);
+    line-height: 1.8;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.foot a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.foot a:hover {
+    text-decoration: underline;
+}
+
+.disc {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.65;
+    color: var(--faint);
+    max-width: 760px;
+    margin: 14px 0 0;
+}
+
+/* US and UK flags */
+
+.flags {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-top: 0;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.flags svg {
+    display: block;
+    height: 20px;
+    width: auto;
+    box-shadow: 0 0 0 1px rgba(22,32,43,.12);
+}
+
+/* Mobile layout */
+
+@media (max-width: 640px) {
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .brand {
+        font-size: 48px;
+    }
+
+    .wrap {
+        padding-top: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .card {
+        transition: none;
+    }
+
+    .card.live:hover {
+        transform: none;
+    }
+}
+
+
+/* Database extensions — original NephVar design tokens retained */
+:root { --muted: var(--soft); }
+#app { flex: 1; min-width: 0; }
+.resource-nav { display:flex; flex-wrap:wrap; gap: 8px 24px; align-items:center; margin-top:22px; font: 12px var(--mono); }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.resource-nav a[aria-current="page"] { text-decoration:underline; text-underline-offset:5px; }
+.hero { padding:0; background:transparent; }
+.eyebrow { font:400 11px var(--mono); letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin:0 0 12px; }
+#app h1 { font:400 46px/.98 var(--serif); letter-spacing:0; margin:0 0 14px; }
+#app h2 { font:400 30px/1.12 var(--serif); margin:0 0 16px; }
+#app h3 { font:400 24px/1.1 var(--serif); margin:14px 0; }
+#app p { font-size:13px; line-height:1.6; }
+.hero > p:not(.eyebrow) { font-size:15.5px !important; color:var(--soft); max-width:680px; margin:0 0 18px; }
+.metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:22px 0 0; }
+.metric { position:relative; background:#fff; border:1px solid var(--line); border-radius:4px; padding:17px 16px 16px 19px; min-width:0; }
+.metric::before { content:""; position:absolute; inset:0 auto 0 0; width:3px; background:var(--accent); }
+.metric strong { display:block; color:var(--ink); font:400 36px/1 var(--serif); margin-bottom:8px; }
+.metric small { font:400 10px/1.5 var(--mono); color:var(--soft); }
+.panel { background:#fff; border:1px solid var(--line); border-radius:4px; padding:26px 24px 22px; margin-top:18px; min-width:0; }
+input,select,button { font:inherit; color:inherit; }
+input[type=search],select { font:400 12px/1.5 var(--mono); border:1px solid var(--line); background:#fff; border-radius:4px; padding:12px; max-width:100%; }
+input[type=search] { width:100%; margin:0 0 12px; }
+input[type=checkbox] { accent-color:var(--accent); }
+button { cursor:pointer; background:#fff; border:1px solid var(--line); border-radius:3px; padding:7px 11px; font:400 11px/1.5 var(--mono); }
+button:hover,button.active { border-color:var(--accent); color:var(--accent); }
+button.active { background:#eef4f9; }
+button:disabled { cursor:default; opacity:.42; }
+.filters,.tabs,.paging { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; }
+.filters { margin:3px 0 13px; font-size:12px; color:var(--soft); }
+.tabs { margin-bottom:20px; }
+.muted,small { color:var(--soft); }
+#app .notice { border-left:3px solid var(--accent); background:#f1f5f8; padding:12px 15px; margin:18px 0; color:var(--soft); font-size:12px; }
+.scroll { overflow:auto; max-height:580px; }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+th,td { padding:10px 9px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
+th { font:400 10.5px/1.5 var(--mono); color:var(--soft); background:#f8f8f5; position:sticky; top:0; cursor:pointer; }
+td { max-width:340px; overflow:hidden; text-overflow:ellipsis; }
+td a { font-weight:600; }
+tr:hover td { background:#fbfaf7; }
+.paging { margin-top:14px; }
+.chip { display:inline-block; margin-left:5px; }
+.seq { max-height:320px; overflow:auto; padding:12px; background:var(--bg); border:1px solid var(--line); margin:12px 0; }
+.seqline { display:flex; gap:2px; align-items:center; min-width:max-content; }
+.seqline small { width:52px; font:400 10px var(--mono); }
+.aa { font:400 12px var(--mono); padding:5px 4px; border:0; background:transparent; min-width:22px; }
+.aa.human { background:#dbeaf5; color:#1f6fa8; }
+.aa.mouse { background:#f2e7c9; color:#78571b; }
+.aa.variant { border-bottom:2px solid #596779; }
+.aa.selected { outline:2px solid var(--ink); }
+#app svg { max-width:100%; }
+@media(max-width:640px) { #app h1 {font-size:38px;} .metrics {grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px;} .metric strong {font-size:30px;} .panel {padding:18px 14px;} }
+@media(max-width:360px) { .metric {padding:12px;} }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+    <div class="kicker">Building the future of precision nephrology, today.</div>
+    <a href="https://nephvar.github.io/" style="color:inherit;text-decoration:none" aria-label="NephVar home"><div class="brand">Neph<span class="v">Var</span></div></a>
+    <p class="meta" style="color:var(--accent);margin-top:18px;letter-spacing:.14em">Precision Medicine Initiative</p>
+    <nav class="resource-nav" aria-label="Resource navigation">
+        <a href="https://nephvar.github.io/">&larr; Public resources</a>
+        <a href="?" data-nav="database">Database</a>
+        <a href="?page=methods" data-nav="methods">Methods</a>
+        <a href="?page=downloads" data-nav="downloads">Downloads</a>
+    </nav>
+    <hr class="rule">
+</header>
+<main id="app"></main>
+<footer class="foot">
+
+        <span>
+            &copy; NephVar Precision Medicine Initiative.
+        </span>
+
+        <!-- American and British flags -->
+
+        <div class="flags" aria-label="United States and United Kingdom">
+
+            <!-- United States -->
+
+            <svg viewBox="0 0 247 130"
+                 role="img"
+                 aria-label="United States flag"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <title>United States</title>
+
+                <rect width="247" height="130" fill="#fff"/>
+
+                <path d="M0 5H247 M0 25H247 M0 45H247
+                         M0 65H247 M0 85H247 M0 105H247
+                         M0 125H247"
+                      stroke="#B31942"
+                      stroke-width="10"/>
+
+                <rect width="98.8" height="70" fill="#0A3161"/>
+
+                <defs>
+
+                    <polygon id="us-star"
+                        points="0,-3.05
+                                .685,-.943
+                                2.901,-.943
+                                1.108,.36
+                                1.793,2.468
+                                0,1.165
+                                -1.793,2.468
+                                -1.108,.36
+                                -2.901,-.943
+                                -.685,-.943"
+                        fill="#fff"/>
+
+                    <g id="six-stars">
+                        <use href="#us-star" x="8.233"/>
+                        <use href="#us-star" x="24.700"/>
+                        <use href="#us-star" x="41.167"/>
+                        <use href="#us-star" x="57.633"/>
+                        <use href="#us-star" x="74.100"/>
+                        <use href="#us-star" x="90.567"/>
+                    </g>
+
+                    <g id="five-stars">
+                        <use href="#us-star" x="16.467"/>
+                        <use href="#us-star" x="32.933"/>
+                        <use href="#us-star" x="49.400"/>
+                        <use href="#us-star" x="65.867"/>
+                        <use href="#us-star" x="82.333"/>
+                    </g>
+
+                </defs>
+
+                <use href="#six-stars" y="7"/>
+                <use href="#five-stars" y="14"/>
+                <use href="#six-stars" y="21"/>
+                <use href="#five-stars" y="28"/>
+                <use href="#six-stars" y="35"/>
+                <use href="#five-stars" y="42"/>
+                <use href="#six-stars" y="49"/>
+                <use href="#five-stars" y="56"/>
+                <use href="#six-stars" y="63"/>
+
+            </svg>
+
+            <!-- United Kingdom -->
+
+            <svg viewBox="0 0 60 30"
+                 role="img"
+                 aria-label="United Kingdom flag"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <title>United Kingdom</title>
+
+                <defs>
+                    <clipPath id="uk-diagonal">
+                        <path d="M30 15H60V30Z
+                                 M30 15V30H0Z
+                                 M30 15H0V0Z
+                                 M30 15V0H60Z"/>
+                    </clipPath>
+                </defs>
+
+                <rect width="60" height="30" fill="#012169"/>
+
+                <path d="M0 0L60 30M60 0L0 30"
+                      stroke="#fff"
+                      stroke-width="6"/>
+
+                <path d="M0 0L60 30M60 0L0 30"
+                      stroke="#C8102E"
+                      stroke-width="4"
+                      clip-path="url(#uk-diagonal)"/>
+
+                <path d="M30 0V30M0 15H60"
+                      stroke="#fff"
+                      stroke-width="10"/>
+
+                <path d="M30 0V30M0 15H60"
+                      stroke="#C8102E"
+                      stroke-width="6"/>
+
+            </svg>
+
+        </div>
+
+    </footer>
+</div>
+<script>
+const PREVIEW=null;
+const $=s=>document.querySelector(s), app=$('#app');
+function node(tag,text,cls){let x=document.createElement(tag);if(text!=null)x.textContent=text;if(cls)x.className=cls;return x}
+function link(text,url){let a=node('a',text);a.href=url;return a}
+function add(parent,tag,text,cls){let x=node(tag,text,cls);parent.append(x);return x}
+function box(parent,cls='panel'){return add(parent,'section',null,cls)}
+function metric(parent,label,value){let x=add(parent,'div',null,'metric');add(x,'strong',value==null||value==='—'?'—':Number(value).toLocaleString());add(x,'small',label)}
+function truth(x){return x===true||x===1||String(x).toLowerCase()==='true'}
+async function get(path){if(PREVIEW&&path in PREVIEW)return PREVIEW[path];let r=await fetch(path);if(!r.ok)throw Error('Could not load '+path);return r.json()}
+function table(parent,rows,first=[]){parent.replaceChildren();if(!rows.length){add(parent,'p',PREVIEW?'Full records not included in this preview.':'No records in the integrated datasets.','muted');return}let cols=[...new Set(rows.flatMap(Object.keys))].filter(k=>!['sequence','Sequence','symbol','variant_tokens'].includes(k));cols=[...first.filter(k=>cols.includes(k)),...cols.filter(k=>!first.includes(k))];let q=add(parent,'input');q.type='search';q.placeholder='Filter this table…';let info=add(parent,'p',null,'muted'),wrap=add(parent,'div',null,'scroll'),t=add(wrap,'table'),pg=add(parent,'div',null,'paging');let page=0,sort=null,asc=true;function draw(){let a=rows.filter(r=>JSON.stringify(r).toLowerCase().includes(q.value.toLowerCase()));if(sort)a.sort((x,y)=>{let u=x[sort],v=y[sort];return(asc?1:-1)*(typeof u==='number'&&typeof v==='number'?u-v:String(u??'').localeCompare(String(v??''),undefined,{numeric:true}))});let max=Math.max(0,Math.ceil(a.length/25)-1);page=Math.min(page,max);info.textContent=`${a.length.toLocaleString()} records · Page ${page+1} of ${max+1}`;t.replaceChildren();let tr=add(t,'tr');for(let c of cols){let th=add(tr,'th',c);th.onclick=()=>{asc=sort===c?!asc:true;sort=c;draw()}}for(let r of a.slice(page*25,page*25+25)){let tr=add(t,'tr');for(let c of cols){let v=r[c],td=add(tr,'td',v==null?'—':String(v));td.title=td.textContent;if(c==='VariationID'&&/^\d+$/.test(String(v))){td.replaceChildren(link(v,'https://www.ncbi.nlm.nih.gov/clinvar/variation/'+v+'/'))}}}pg.replaceChildren();for(let [label,delta] of [['Previous',-1],['Next',1]]){let b=add(pg,'button',label);b.disabled=delta<0?page===0:page>=max;b.onclick=()=>{page+=delta;draw()}}}q.oninput=()=>{page=0;draw()};draw()}
+async function home(){let [idx,stats]=await Promise.all([get('data/gene_index.json'),get('data/statistics.json')]);let h=box(app,'hero');add(h,'p','Public resource / 02','eyebrow');add(h,'h1','Phosphoproteome');add(h,'p','An integrated research resource for human and mouse protein expression, phosphorylation, kinase predictions, protein turnover and early-onset kidney disease variants.');let m=add(h,'div',null,'metrics');for(let [k,v] of Object.entries(stats))metric(m,k,v);if(PREVIEW)add(app,'p','Interactive design preview · only three example gene entries are included. Counts are from the completed analysis.','notice');let p=box(app);add(p,'h2','Explore the database');let q=add(p,'input');q.type='search';q.placeholder='Search gene, protein, accession, alias, variant or ClinVar ID';let f=add(p,'div',null,'filters');let checks=[];for(let label of ['Early-onset CKD only','Variant–site associations only']){let l=add(f,'label'),c=add(l,'input');c.type='checkbox';l.append(' '+label);checks.push(c)}let count=add(p,'p',null,'muted'),dest=add(p,'div',null,'scroll'),pg=add(p,'div',null,'paging');let page=0;function draw(){let term=q.value.trim().toLowerCase(),a=idx.filter(r=>(!checks[0].checked||r.ckd)&&(!checks[1].checked||r.associated_variants>0)&&(!term||[r.gene,...r.aliases,...r.accessions,...r.protein_names,...r.variant_tokens].some(x=>String(x).toLowerCase().includes(term))));if(term)a.sort((x,y)=>Number(y.gene.toLowerCase()===term)-Number(x.gene.toLowerCase()===term));let max=Math.max(0,Math.ceil(a.length/20)-1);page=Math.min(page,max);count.textContent=`${a.length.toLocaleString()} genes found · Page ${page+1} of ${max+1}`;dest.replaceChildren();let t=add(dest,'table'),tr=add(t,'tr');for(let x of ['Gene','Protein','Human sites','Mouse projections','Native mouse sites','Clinical records','Associated variants'])add(tr,'th',x);for(let r of a.slice(page*20,page*20+20)){let tr=add(t,'tr'),td=add(tr,'td');td.append(link(r.gene,'?gene='+encodeURIComponent(r.gene)));if(r.ckd)add(td,'span','CKD','chip');for(let x of [r.protein_names[0]||'—',r.human_sites,r.mouse_only,r.mouse_sites,r.clinical_records,r.associated_variants])add(tr,'td',x)}pg.replaceChildren();for(let [label,d] of [['Previous',-1],['Next',1]]){let b=add(pg,'button',label);b.disabled=d<0?page===0:page>=max;b.onclick=()=>{page+=d;draw()}}}q.oninput=()=>{page=0;draw()};checks.forEach(c=>c.onchange=()=>{page=0;draw()});draw()}
+function viewer(parent,d){let p=box(parent);add(p,'h2','Protein sequence');let proteins=d.proteins.filter(r=>r.sequence);if(!proteins.length){add(p,'p',PREVIEW?'Full sequence is loaded in the Colab build.':'No sequence included in this view.','muted');return}let sel=add(p,'select');for(let [i,r] of proteins.entries()){let o=add(sel,'option',`${r.uniprot} · ${r.sequence.length} aa`);o.value=i}add(p,'p','Blue: human phosphosite · Gold: mouse-only projection · Underline: sequence-supported variant','muted');let seq=add(p,'div',null,'seq'),detail=add(p,'p','Select a residue to inspect evidence.','notice');function draw(){seq.replaceChildren();let r=proteins[Number(sel.value)],sites=new Map(d.human_sites.filter(s=>s.uniprot===r.uniprot).map(s=>[Number(s.position),s])),vm=new Map();for(let v of d.variant_mappings.filter(v=>v.uniprot===r.uniprot&&v.mapping_status!=='Tentative residue match')){let k=Number(v.uniprot_position);if(!vm.has(k))vm.set(k,[]);vm.get(k).push(v)}let selected;for(let j=0;j<r.sequence.length;j+=50){let line=add(seq,'div',null,'seqline');add(line,'small',j+1);for(let i=j;i<Math.min(j+50,r.sequence.length);i++){let k=i+1,s=sites.get(k),v=vm.get(k)||[],b=add(line,'button',r.sequence[i],'aa');if(s)b.classList.add(truth(s.Eul)||truth(s.Ochoa)?'human':'mouse');if(v.length)b.classList.add('variant');b.title=r.sequence[i]+k;b.onclick=()=>{selected?.classList.remove('selected');selected=b;b.classList.add('selected');detail.textContent=`${r.uniprot} · ${r.sequence[i]}${k} | ${s?['Eul','Ochoa','NEJM'].filter(x=>truth(s[x])).join(' + '):'No mapped site'} | ${v.map(x=>x.variant+' ('+x.classification+')').join('; ')||'No supported variant at this residue'}`}}}}sel.onchange=draw;draw()}
+function temporal(parent,rows){if(!rows.some(r=>Object.keys(r).includes('WT_0min_mean_log2')))return;let p=box(parent);add(p,'h3','WT / control time course (mean log₂ intensity)');let sel=add(p,'select'),plot=add(p,'div');for(let [i,r] of rows.entries()){let o=add(sel,'option',[(r['Protein ID']||''),(r.Phosphosite||'')].join(' '));o.value=i}function draw(){plot.replaceChildren();let r=rows[Number(sel.value)],ts=[0,3,5],series=['WT','CTRL'].map(c=>ts.map(t=>r[c+'_'+t+'min_mean_log2'])),vals=series.flat().filter(Number.isFinite);if(!vals.length){add(plot,'p','No quantified points.');return}let lo=Math.min(...vals)-0.5,hi=Math.max(...vals)+0.5,svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 520 230');svg.setAttribute('width','520');plot.append(svg);function el(t,a,text){let e=document.createElementNS(svg.namespaceURI,t);for(let [k,v] of Object.entries(a))e.setAttribute(k,v);if(text!=null)e.textContent=text;svg.append(e);return e}let x=t=>55+t*80,y=v=>185-(v-lo)/(hi-lo)*150;el('path',{d:'M55 25V185H470',stroke:'#5d6b78',fill:'none'});for(let t of ts)el('text',{x:x(t),y:205,'text-anchor':'middle','font-size':12},t+' min');for(let j=0;j<4;j++){let v=lo+(hi-lo)*j/3;el('text',{x:48,y:y(v)+4,'text-anchor':'end','font-size':11},v.toFixed(1))}for(let [i,a] of series.entries()){let c=i?'#a76c26':'#1f6fa8';for(let j=0;j<3;j++){if(!Number.isFinite(a[j]))continue;el('circle',{cx:x(ts[j]),cy:y(a[j]),r:4,fill:c});if(j&&Number.isFinite(a[j-1]))el('line',{x1:x(ts[j-1]),y1:y(a[j-1]),x2:x(ts[j]),y2:y(a[j]),stroke:c,'stroke-width':2})}el('text',{x:350+i*80,y:18,fill:c,'font-size':12},i?'CTRL':'WT')}}sel.onchange=draw;draw()}
+async function gene(g){let d=await get('data/genes/'+encodeURIComponent(g)+'.json'),s=d.summary;if(PREVIEW)add(app,'p','Design preview only; full gene records and sequences will be populated by Colab.','notice');app.append(link('← Database','?'));add(app,'p',s.ckd?'EARLY-ONSET CKD':'PODOCYTE PROTEOME','eyebrow');add(app,'h1',s.gene);add(app,'p',s.protein_names[0]||'Protein name unavailable');add(app,'p','Aliases: '+(s.aliases.join(', ')||'—'),'muted');let m=add(app,'div',null,'metrics');for(let [k,v] of [['Human sites',s.human_sites],['Mouse-only projections',s.mouse_only],['Native mouse sites',s.mouse_sites],['Clinical records',s.clinical_records],['Associated variants',s.associated_variants]])metric(m,k,v);add(app,'p','Mouse-only projections are not direct human phosphorylation evidence. Variant proximity does not establish a functional effect.','notice');viewer(app,d);let p=box(app),tabs=add(p,'div',null,'tabs'),dest=add(p,'div');for(let [key,rows] of Object.entries(d)){if(key==='summary'||key==='proteins'||key==='preview_only'||!Array.isArray(rows))continue;let b=add(tabs,'button',key.replaceAll('_',' ')+' ('+rows.length+')');b.onclick=()=>{for(let x of tabs.children)x.classList.toggle('active',x===b);dest.replaceChildren();if(key.endsWith('_temporal'))temporal(dest,rows);let tbl=add(dest,'div');table(tbl,rows,['uniprot','mouse_accession','site_id','position','variant','VariationID','classification','phosphosite','distance','mapping_status'])}}tabs.firstChild?.click()}
+async function downloads(){add(app,'h1','Downloads');add(app,'p','For split gzip files, concatenate numbered parts in order before decompression. Source permissions must be reviewed before publication.');let p=box(app);if(PREVIEW)add(p,'p','Download files are generated by the Colab build.','muted');for(let r of await get('data/downloads.json')){let x=add(p,'p');x.append(r.name+' · '+(r.bytes/1e6).toFixed(2)+' MB · ');for(let [i,f] of r.parts.entries())x.append(link(r.parts.length===1?'Download gzip':'Part '+(i+1),'downloads/'+encodeURIComponent(f)),' ')}}
+function methods(){add(app,'h1','Methods and interpretation');let p=box(app);for(let [h,t] of [['Sources','Eul human podocyte proteome and phosphoproteome; Ochoa human reference phosphoproteome and kinase predictions; FASEB expression and protein turnover; NEJM mouse nephrin-immunization proteomics; UniProt, Ensembl Compara, versioned RefSeq and pinned NephVar ClinVar snapshot.'],['Quantification','Positive intensities were analyzed on the log2 scale; Welch tests and Benjamini–Hochberg FDR were used as specified in the source analyses. Mouse duplicate site–sample measurements were summarized by median.'],['Mapping','High-confidence one-to-one gene orthology, global protein alignment, 70% identity and coverage thresholds; ambiguous alignments were excluded unless supported by a unique exact motif. Clinical mappings require identical full sequences or unique local sequence support; direct and ±7-residue associations are hypothesis-generating.'],['Limitations','Native mouse phosphorylation is not direct human evidence. Missing observations do not establish absence. Ten large alignments were deferred; unresolved transcript mappings and conflicting clinical records remain in the audits. Research use only.']]){add(p,'h2',h);add(p,'p',t)}}
+(async()=>{try{let q=new URLSearchParams(location.search),g=q.get('gene');document.querySelector('[data-nav="'+(q.get('page')==='methods'?'methods':q.get('page')==='downloads'?'downloads':'database')+'"]').setAttribute('aria-current','page');if(g){g=({SLC9A3R1:'NHERF1',MTTL1:'MT-TL1',ADCK4:'COQ8B',KAL1:'ANOS1'})[g]||g;if(!/^[A-Za-z0-9_.-]+$/.test(g))throw Error('Invalid gene');await gene(g)}else if(q.get('page')==='methods')methods();else if(q.get('page')==='downloads')await downloads();else await home()}catch(e){add(app,'p',e.message,'notice')}})();
+</script>
+</body>
+</html>
