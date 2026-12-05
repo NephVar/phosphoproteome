@@ -259,15 +259,6 @@ The [download catalog](https://raw.githubusercontent.com/NephVar/phosphoproteome
 | `associations` | Sequence-supported direct and flanking variant–site associations |
 
 An empty table means no records are available for that gene in the corresponding integrated source. It does not establish biological absence.
-
-## Reproducibility
-
-The examples use the current `main` branch by default. For a manuscript or other reproducible analysis, set `REF` in the setup cell to the exact commit SHA used in the analysis. The initial database deployment commit was `1a41a24fe7c3656f3e7f0637dfc3203a60539061`. Source manifests and mapping audits are available in the downloads directory. Record the accession, residue coordinate, evidence source, and database commit in downstream analyses.
-
-## Sources and interpretation
-
-The database integrates Eul human podocyte proteomics; the Ochoa human reference phosphoproteome and associated kinase predictions; FASEB human podocyte expression and protein turnover; NEJM mouse nephrin-immunization proteomics; UniProt reference proteomes; Ensembl Compara orthology; NCBI RefSeq; and the NephVar ClinVar snapshot. Cite the relevant original studies and database releases when using their data.
-
 Human experimental phosphorylation, native mouse phosphorylation and projected human sites represent distinct evidence types. Cross-species coverage is limited by available experimental records, orthology and alignment quality. Ten large protein alignments were deferred in the initial analysis. Variant–site proximity is hypothesis-generating and does not establish pathogenicity or a demonstrated effect on phosphorylation. Sequence-supported mappings are distinguished from tentative or unresolved mappings. MT-TL1 is a mitochondrial tRNA gene and does not encode a protein.
 
 **For research use only.** Review upstream data licenses and attribution requirements before redistributing data.
